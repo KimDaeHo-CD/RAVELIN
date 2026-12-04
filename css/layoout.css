@@ -20,7 +20,7 @@ body {
   background: #fff;
   transition: background-color 0.7s ease;
   box-sizing: border-box;
-  border-bottom: 1px rgba(255, 255, 255, 0.7);
+  border-bottom: 1px rgba(255, 255, 255, 0.6);
 }
 .header .logo {
   position: absolute;
@@ -133,7 +133,7 @@ body {
 }
 
 .header.scrolled {
-  background-color: rgba(255, 255, 255, 0.45); /* 스크롤 시: 50% 투명도를 가진 흰색 배경 */
+  background-color: rgba(255, 255, 255, 0.4); /* 스크롤 시: 50% 투명도를 가진 흰색 배경 */
   backdrop-filter: blur(5px); /* 배경이 투명해졌을 때 뒤의 콘텐츠가 뭉개지지 않도록 블러 처리 */
 }
 
