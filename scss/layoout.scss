@@ -3,24 +3,31 @@
 }
 $black: #111;
 $green: #204b14;
-$border: #e5e5e5;
+$border: rgba(255, 255, 255, 0.7);
 $bg: #fff;
 $shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 $transition: 0.25s ease;
 $menu-count: 3; // .dep01 개수
-
+body {
+  min-height: 3000px;
+}
 .header {
   display: flex;
-  position: relative;
-  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  justify-content: center;
   align-items: center;
+  width: 100%;
   height: 100px;
-  padding: 0 40px;
-  background: $bg;
+  background: #fff;
+  transition: background-color 0.7s ease;
   box-sizing: border-box;
-  border-bottom: 1px solid $border;
-
+  border-bottom: 1px rgba(255, 255, 255, 0.7);
   .logo {
+    position: absolute;
+    left: 50px;
     margin: 0;
 
     img {
@@ -33,39 +40,22 @@ $menu-count: 3; // .dep01 개수
   // 가운데 GNB
   .gnb {
     display: flex;
-    flex: 1;
+
     justify-content: center;
-
-    @for $i from 1 through $menu-count {
-      .list > li > a.dep01:nth-of-type(#{$i}) {
-        grid-column: $i;
-        grid-row: 1;
-      }
-
-      .list > li > ul.sub:nth-of-type(#{$i}) {
-        grid-column: $i;
-        grid-row: 2;
-      }
-    }
-
     .list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
+      display: flex;
+      justify-content: center;
+      li {
+        position: relative;
+      }
     }
 
     // 1행: .dep01, 2행(높이 0): .sub가 칸 아래로 넘쳐서 보임
-    .list > li {
-      display: grid;
-      align-items: start;
-      grid-template-columns: repeat($menu-count, max-content);
-      grid-template-rows: auto 0;
-      column-gap: 40px;
-    }
-
     .dep01 {
-      display: block;
-      padding: 28px 0;
+      display: flex;
+      align-items: center;
+      height: 100px;
+      padding: 0 30px;
       color: $black;
       font-size: 14px;
       font-weight: 600;
@@ -81,35 +71,32 @@ $menu-count: 3; // .dep01 개수
     // 2차 메뉴: 레이아웃 차지 없음, 배경은 ::before로 표시
     .sub {
       visibility: hidden;
-      position: relative;
-      left: calc(50% - 110px);
+      position: absolute;
+      left: 50%;
       z-index: 10;
       width: 0;
+      width: 230px;
       margin: 0;
       padding: 12px 0;
       opacity: 0;
-      transform: translateY(8px);
-      transition:
-        opacity $transition,
-        transform $transition,
-        visibility $transition;
-      list-style: none;
+      transform: translateX(-50%);
+      transition: all 0.25s ease;
+      background-color: #fff;
 
-      &::before {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        width: 230px;
-        height: 100%;
-        background: $bg;
-        box-shadow: $shadow;
-        content: "";
-      }
+      //   &::before {
+      //     position: absolute;
+      //     top: 0;
+      //     left: 0;
+      //     z-index: -1;
+      //     width: 230px;
+      //     height: 100%;
+      //     background: $bg;
+      //     box-shadow: $shadow;
+      //     content: "";
+      //   }
 
       li a {
         display: block;
-        width: 230px;
         padding: 10px 24px;
         color: #555;
         font-size: 13px;
@@ -132,14 +119,14 @@ $menu-count: 3; // .dep01 개수
     .sub:hover {
       visibility: visible;
       opacity: 1;
-      transform: translateY(0);
     }
   }
 
   // 우측 유틸 메뉴
   .util-menu {
     display: flex;
-    position: relative;
+    position: absolute;
+    right: 50px;
     align-items: center;
     cursor: pointer;
 
@@ -181,6 +168,38 @@ $menu-count: 3; // .dep01 개수
     // 클릭으로 열린 상태
     &.is-open .login-menu {
       display: flex;
+    }
+  }
+}
+.header.scrolled {
+  background-color: rgba(255, 255, 255, 0.45); /* 스크롤 시: 50% 투명도를 가진 흰색 배경 */
+  backdrop-filter: blur(5px); /* 배경이 투명해졌을 때 뒤의 콘텐츠가 뭉개지지 않도록 블러 처리 */
+}
+.main-visual {
+  overflow: hidden;
+  height: 100vh;
+  .swiper {
+    .swiper-slide {
+      > img,
+      > video {
+        display: block;
+        width: 100%;
+
+        object-fit: cover; /* 요소의 영역을 꽉 채우되, 비율을 유지하며 잘라냄 */
+        object-position: center;
+      }
+      > img {
+        height: 100vh;
+      }
+      > video {
+        height: 120vh;
+      }
+    }
+    .swiper-pagination {
+      position: absolute;
+      top: auto;
+      bottom: 30px;
+      z-index: 98;
     }
   }
 }
