@@ -1,0 +1,140 @@
+* {
+  list-style: none;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 40px;
+  box-sizing: border-box;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+.header .logo {
+  margin: 0;
+}
+.header .logo img {
+  display: block;
+  height: 32px;
+}
+.header .gnb {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.header .gnb .list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.header .gnb .list > li {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  grid-template-rows: auto;
+  -moz-column-gap: 40px;
+       column-gap: 40px;
+  position: relative;
+}
+.header .gnb .dep01 {
+  display: block;
+  padding: 28px 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #111;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.header .gnb .dep01:hover {
+  color: #c9a227;
+}
+.header .gnb > a.dep01:nth-of-type(1),
+.header .gnb > ul.sub:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+.header .gnb > a.dep01:nth-of-type(2),
+.header .gnb > ul.sub:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+.header .gnb > a.dep01:nth-of-type(3),
+.header .gnb > ul.sub:nth-of-type(3) {
+  grid-column: 3;
+  grid-row: 1;
+}
+.header .gnb .sub {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  min-width: 220px;
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+.header .gnb .sub li a {
+  display: block;
+  padding: 10px 24px;
+  font-size: 13px;
+  color: #555;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+.header .gnb .sub li a:hover {
+  color: #c9a227;
+  background: #fafafa;
+}
+.header .gnb .dep01:hover + .sub,
+.header .gnb .sub:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.header .util-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.header .util-menu .btn-account {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.header .util-menu .btn-account .material-symbols-outlined {
+  font-size: 28px;
+  color: #111;
+}
+.header .util-menu .login-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: none;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.header .util-menu .login-menu .material-symbols-outlined {
+  font-size: 24px;
+  color: #111;
+  cursor: pointer;
+}
+.header .util-menu .login-menu .material-symbols-outlined:hover {
+  color: #c9a227;
+}
+.header .util-menu.is-open .login-menu {
+  display: flex;
+}

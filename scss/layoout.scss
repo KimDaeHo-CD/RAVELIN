@@ -1,3 +1,171 @@
 * {
-    list-style: none;
+  list-style: none;
+}
+$primary: #111;
+$accent: #c9a227;
+$border: #e5e5e5;
+$bg: #fff;
+$shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+$transition: 0.25s ease;
+$menu-count: 3; // .dep01 개수
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 40px;
+  box-sizing: border-box;
+  background: $bg;
+  border-bottom: 1px solid $border;
+
+  .logo {
+    margin: 0;
+
+    img {
+      display: block;
+      height: 32px;
+    }
+  }
+
+  // 가운데 GNB
+  .gnb {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    // 하나뿐인 li를 grid로 만들어 각 메뉴(.dep01 + .sub)를 같은 칸에 배치
+    .list > li {
+      display: grid;
+      grid-template-columns: repeat($menu-count, max-content);
+      grid-template-rows: auto;
+      column-gap: 40px;
+      position: relative;
+    }
+
+    // 1차 메뉴
+    .dep01 {
+      display: block;
+      padding: 28px 0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: $primary;
+      text-decoration: none;
+      transition: color $transition;
+
+      &:hover {
+        color: $accent;
+      }
+    }
+
+    // 메뉴 순서대로 열(column) 지정
+    @for $i from 1 through $menu-count {
+      > a.dep01:nth-of-type(#{$i}),
+      > ul.sub:nth-of-type(#{$i}) {
+        grid-column: $i;
+        grid-row: 1;
+      }
+    }
+
+    // 2차 메뉴: 기본 숨김, .dep01 바로 아래 기준으로 위치
+    .sub {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      z-index: 10;
+      min-width: 220px;
+      margin: 0;
+      padding: 12px 0;
+      list-style: none;
+      background: $bg;
+      box-shadow: $shadow;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-50%) translateY(8px);
+      transition:
+        opacity $transition,
+        transform $transition,
+        visibility $transition;
+
+      li a {
+        display: block;
+        padding: 10px 24px;
+        font-size: 13px;
+        color: #555;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          color $transition,
+          background $transition;
+
+        &:hover {
+          color: $accent;
+          background: #fafafa;
+        }
+      }
+    }
+
+    // .dep01에 마우스를 올리거나 .sub 위에 있을 때만 표시
+    .dep01:hover + .sub,
+    .sub:hover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+
+  // 우측 유틸 메뉴
+  .util-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    .btn-account {
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+
+      .material-symbols-outlined {
+        font-size: 28px;
+        color: $primary;
+      }
+    }
+
+    // 기본 숨김
+    .login-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      display: none;
+      gap: 12px;
+      padding: 12px 16px;
+      background: $bg;
+      box-shadow: $shadow;
+
+      .material-symbols-outlined {
+        font-size: 24px;
+        color: $primary;
+        cursor: pointer;
+
+        &:hover {
+          color: $accent;
+        }
+      }
+    }
+
+    // 클릭으로 열린 상태
+    &.is-open .login-menu {
+      display: flex;
+    }
+  }
 }

@@ -21,14 +21,14 @@
     <!-- 구글 심볼 -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names="
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=account_circle,login,logout"
     />
     <link rel="stylesheet" href="../css/reset.css" />
     <link rel="stylesheet" href="../css/layoout.css" />
     <title>래블린</title>
   </head>
   <body>
-    <header>
+    <header class="header">
       <h1 class="logo">
         <a href=""><img src="../images/common/logo.png" alt="" /></a>
       </h1>
@@ -62,7 +62,7 @@
                 <a href=""><span>Private Order</span></a>
               </li>
               <li>
-                <a href=""><span>Authorized Seller</span></a>
+                <a href=""><span>Authorized Shop</span></a>
               </li>
               <li>
                 <a href=""><span>Apply for Employment</span></a>
@@ -71,6 +71,15 @@
           </li>
         </ul>
       </nav>
+      <div class="util-menu">
+        <button class="btn-account">
+          <span class="material-symbols-outlined"> account_circle </span>
+        </button>
+        <div class="login-menu">
+          <span class="material-symbols-outlined"> login </span>
+          <span class="material-symbols-outlined"> logout </span>
+        </div>
+      </div>
     </header>
   </body>
 </html>
