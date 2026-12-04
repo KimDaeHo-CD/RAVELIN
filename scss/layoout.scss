@@ -10,14 +10,14 @@ $transition: 0.25s ease;
 $menu-count: 3; // .dep01 개수
 
 .header {
-  position: relative;
   display: flex;
-  align-items: center;
+  position: relative;
   justify-content: space-between;
+  align-items: center;
   height: 80px;
   padding: 0 40px;
-  box-sizing: border-box;
   background: $bg;
+  box-sizing: border-box;
   border-bottom: 1px solid $border;
 
   .logo {
@@ -31,9 +31,21 @@ $menu-count: 3; // .dep01 개수
 
   // 가운데 GNB
   .gnb {
-    flex: 1;
     display: flex;
+    flex: 1;
     justify-content: center;
+
+    @for $i from 1 through $menu-count {
+      .list > li > a.dep01:nth-of-type(#{$i}) {
+        grid-column: $i;
+        grid-row: 1;
+      }
+
+      .list > li > ul.sub:nth-of-type(#{$i}) {
+        grid-column: $i;
+        grid-row: 2;
+      }
+    }
 
     .list {
       margin: 0;
@@ -41,91 +53,92 @@ $menu-count: 3; // .dep01 개수
       list-style: none;
     }
 
-    // 하나뿐인 li를 grid로 만들어 각 메뉴(.dep01 + .sub)를 같은 칸에 배치
+    // 1행: .dep01, 2행(높이 0): .sub가 칸 아래로 넘쳐서 보임
     .list > li {
       display: grid;
+      align-items: start;
       grid-template-columns: repeat($menu-count, max-content);
-      grid-template-rows: auto;
+      grid-template-rows: auto 0;
       column-gap: 40px;
-      position: relative;
     }
 
-    // 1차 메뉴
     .dep01 {
       display: block;
       padding: 28px 0;
+      color: $primary;
       font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.08em;
-      color: $primary;
-      text-decoration: none;
       transition: color $transition;
+      text-decoration: none;
 
       &:hover {
         color: $accent;
       }
     }
 
-    // 메뉴 순서대로 열(column) 지정
-    @for $i from 1 through $menu-count {
-      > a.dep01:nth-of-type(#{$i}),
-      > ul.sub:nth-of-type(#{$i}) {
-        grid-column: $i;
-        grid-row: 1;
-      }
-    }
-
-    // 2차 메뉴: 기본 숨김, .dep01 바로 아래 기준으로 위치
+    // 2차 메뉴: 레이아웃 차지 없음, 배경은 ::before로 표시
     .sub {
-      position: absolute;
-      top: 100%;
-      left: 50%;
+      visibility: hidden;
+      position: relative;
+      left: calc(50% - 110px);
       z-index: 10;
-      min-width: 220px;
+      width: 0;
       margin: 0;
       padding: 12px 0;
-      list-style: none;
-      background: $bg;
-      box-shadow: $shadow;
       opacity: 0;
-      visibility: hidden;
-      transform: translateX(-50%) translateY(8px);
+      transform: translateY(8px);
       transition:
         opacity $transition,
         transform $transition,
         visibility $transition;
+      list-style: none;
+
+      &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        width: 240px;
+        height: 100%;
+        background: $bg;
+        box-shadow: $shadow;
+        content: "";
+      }
 
       li a {
         display: block;
+        width: 240px;
         padding: 10px 24px;
-        font-size: 13px;
         color: #555;
-        text-decoration: none;
-        white-space: nowrap;
+        font-size: 13px;
+        text-align: center;
         transition:
           color $transition,
           background $transition;
+        box-sizing: border-box;
+        text-decoration: none;
+        white-space: nowrap;
 
         &:hover {
-          color: $accent;
           background: #fafafa;
+          color: $accent;
         }
       }
     }
 
-    // .dep01에 마우스를 올리거나 .sub 위에 있을 때만 표시
     .dep01:hover + .sub,
     .sub:hover {
-      opacity: 1;
       visibility: visible;
-      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 
   // 우측 유틸 메뉴
   .util-menu {
-    position: relative;
     display: flex;
+    position: relative;
     align-items: center;
     cursor: pointer;
 
@@ -136,25 +149,26 @@ $menu-count: 3; // .dep01 개수
       cursor: pointer;
 
       .material-symbols-outlined {
-        font-size: 28px;
         color: $primary;
+        font-size: 28px;
       }
     }
 
     // 기본 숨김
     .login-menu {
+      display: none;
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      display: none;
+      flex-direction: column;
       gap: 12px;
       padding: 12px 16px;
       background: $bg;
       box-shadow: $shadow;
 
       .material-symbols-outlined {
-        font-size: 24px;
         color: $primary;
+        font-size: 24px;
         cursor: pointer;
 
         &:hover {
