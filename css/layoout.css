@@ -7,7 +7,7 @@
   position: relative;
   justify-content: space-between;
   align-items: center;
-  height: 80px;
+  height: 100px;
   padding: 0 40px;
   background: #fff;
   box-sizing: border-box;
@@ -18,7 +18,8 @@
 }
 .header .logo img {
   display: block;
-  height: 32px;
+  width: 60px;
+  height: 60px;
 }
 .header .gnb {
   display: flex;
@@ -73,7 +74,7 @@
   text-decoration: none;
 }
 .header .gnb .dep01:hover {
-  color: #c9a227;
+  color: #204b14;
 }
 .header .gnb .sub {
   visibility: hidden;
@@ -113,7 +114,7 @@
 }
 .header .gnb .sub li a:hover {
   background: #fafafa;
-  color: #c9a227;
+  color: #204b14;
 }
 .header .gnb .dep01:hover + .sub,
 .header .gnb .sub:hover {
@@ -134,7 +135,7 @@
   cursor: pointer;
 }
 .header .util-menu .btn-account .material-symbols-outlined {
-  color: #111;
+  color: #204b14;
   font-size: 28px;
 }
 .header .util-menu .login-menu {
@@ -154,7 +155,7 @@
   cursor: pointer;
 }
 .header .util-menu .login-menu .material-symbols-outlined:hover {
-  color: #c9a227;
+  color: #204b14;
 }
 .header .util-menu.is-open .login-menu {
   display: flex;
