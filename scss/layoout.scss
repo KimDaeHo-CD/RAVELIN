@@ -179,6 +179,12 @@ body {
   overflow: hidden;
   height: 100vh;
   .swiper {
+    .swiper-pagination {
+      position: absolute;
+      top: auto;
+      bottom: 30px;
+      z-index: 98;
+    }
     .swiper-slide {
       > img,
       > video {
@@ -194,12 +200,6 @@ body {
       > video {
         height: 120vh;
       }
-    }
-    .swiper-pagination {
-      position: absolute;
-      top: auto;
-      bottom: 30px;
-      z-index: 98;
     }
   }
 }
