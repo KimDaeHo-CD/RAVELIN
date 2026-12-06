@@ -107,7 +107,7 @@ body {
   cursor: pointer;
 }
 .header .util-menu .btn-account .material-symbols-outlined {
-  color: #204b14;
+  color: #111;
   font-size: 28px;
 }
 .header .util-menu .login-menu {
@@ -121,12 +121,14 @@ body {
   background: #fff;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
-.header .util-menu .login-menu .material-symbols-outlined {
+.header .util-menu .login-menu a.material-symbols-outlined {
+  display: block;
+  text-decoration: none;
   color: #111;
   font-size: 26px;
   cursor: pointer;
 }
-.header .util-menu .login-menu .material-symbols-outlined:hover {
+.header .util-menu .login-menu a.material-symbols-outlined:hover, .header .util-menu .login-menu a.material-symbols-outlined:focus {
   color: #204b14;
 }
 .header .util-menu.is-open .login-menu {
