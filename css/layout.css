@@ -235,7 +235,7 @@ body {
 .sales-cate .cate-box .cate-img {
   overflow: hidden;
   position: relative;
-  width: 75% %;
+  width: 75%;
   padding-top: 100%;
 }
 .sales-cate .cate-box .cate-img img {
@@ -280,4 +280,4 @@ body {
   font-size: 16px;
   text-align: center;
   margin-top: 15px;
-}
+}/*# sourceMappingURL=layout.css.map */
