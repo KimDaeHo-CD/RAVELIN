@@ -11,6 +11,14 @@ $menu-count: 3; // .dep01 개수
 body {
   min-height: 3000px;
 }
+.container {
+  max-width: 1500px;
+  margin: auto;
+}
+.btn {
+  padding: 20px;
+  background-color: $green;
+}
 .header {
   display: flex;
   position: fixed;
@@ -190,16 +198,51 @@ body {
   .swiper {
     .swiper-pagination {
       position: absolute;
-      top: auto;
       bottom: 30px;
-      z-index: 98;
+      left: 50%;
+      z-index: 27;
+      transform: translateX(-50%);
+      .swiper-pagination-bullet {
+        width: 48px; // 가로 크기
+        height: 8px; // 세로 크기
+        margin: 0 5px; // 버튼 사이 간격
+        border-radius: 0; // 모서리 둥글기 제거
+        background: #fff; // 기본 색상
+        opacity: 0.7; // 비활성 상태 투명도
+        transition: 0.3s;
+      }
+      .swiper-pagination-bullet-active {
+        width: 60px; // 활성화된 버튼만 넓게
+        background: #fff; // 활성화된 버튼 색상
+        opacity: 1;
+        box-shadow: 0 0 12px rgba(0, 22, 2, 0.9);
+      }
     }
     .swiper-slide {
+      .slide-text {
+        position: absolute;
+        bottom: 10%;
+        left: 4%;
+        z-index: 2; // 이미지/영상보다 위에 오도록 설정
+        color: white;
+        text-align: left;
+        // -webkit-text-stroke: 1px #000;
+        text-shadow: 2px 2px 2px rgba(0, 31, 0, 0.9);
+
+        h2 {
+          font-size: 40px;
+        }
+        p {
+          font-size: 28px;
+        }
+      }
       > img,
       > video {
         display: block;
+        position: relative; /* 기준점 설정 */
+        z-index: 1; /* .slide-text보다 아래에 오도록 설정 */
         width: 100%;
-        height: 91vh; // 높이를 100vh로 통일
+        height: 91vh;
         object-fit: cover;
         object-position: center;
       }
