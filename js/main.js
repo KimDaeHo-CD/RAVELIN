@@ -12,97 +12,85 @@ window.addEventListener("scroll", () => {
     header.classList.remove("scrolled");
   }
 });
+// 3. 계정 메뉴 열기 / 닫기 공통 함수
+function setAccountMenu(isOpen) {
+  utilMenu.classList.toggle("is-open", isOpen);
 
-// 3. 유틸메뉴 버튼 클릭 시 로그인 메뉴 토글
-accountButton.addEventListener("click", (e) => {
-  e.stopPropagation(); // 이벤트 전파 방지: 버튼 클릭 시 문서 전체 클릭 이벤트가 실행되지 않도록
-  const isOpen = utilMenu.classList.toggle("is-open");
-  
-  // aria-expanded 상태 업데이트
-  accountButton.setAttribute("aria-expanded", isOpen);
+  accountButton.setAttribute("aria-expanded", String(isOpen));
   accountButton.setAttribute("aria-label", isOpen ? "계정 메뉴 닫기" : "계정 메뉴 열기");
-});
+}
 
-// 4. 유틸메뉴 밖 클릭 시 닫기
-document.addEventListener("click", (e) => {
-  if (!utilMenu.contains(e.target)) {
-    utilMenu.classList.remove("is-open");
-    accountButton.setAttribute("aria-expanded", "false");
-    accountButton.setAttribute("aria-label", "계정 메뉴 열기");
-  }
-});
+// 4. 계정 버튼 클릭 시 메뉴 토글
+accountButton.addEventListener("click", (e) => {
+  e.stopPropagation();
 
-// 5. 키보드 접근성 개선
-// Enter 키로 메뉴 열기/닫기
+  const isOpen = !utilMenu.classList.contains("is-open");
+  setAccountMenu(isOpen);
+});
+// 4-1. 계정 버튼에서 Tab 키로 빠져나갈 때 메뉴 열고 첫 번째 항목에 포커스
 accountButton.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    const isOpen = utilMenu.classList.toggle("is-open");
-    accountButton.setAttribute("aria-expanded", isOpen);
-    accountButton.setAttribute("aria-label", isOpen ? "계정 메뉴 닫기" : "계정 메뉴 열기");
+  // 정방향 Tab 키이고, 메뉴가 닫혀있을 때만 동작
+  if (e.key === "Tab" && !e.shiftKey) {
+    if (!utilMenu.classList.contains("is-open")) {
+      e.preventDefault(); // 기본 Tab 동작 일시 정지
+      setAccountMenu(true); // 메뉴 열기
+
+      // 메뉴가 열리면 첫 번째 .sub99로 포커스 이동
+      setTimeout(() => {
+        loginButtons[0].focus();
+      }, 50); // CSS 트랜지션을 고려해 약간의 지연
+    }
   }
 });
 
-// ESC 키로 메뉴 닫기
+// 5. 유틸메뉴 밖 클릭 시 닫기 (수정됨)
+document.addEventListener("click", (e) => {
+  // 클릭한 대상이 utilMenu 내부가 아니고, accountButton도 아닐 때만 닫기
+  if (!utilMenu.contains(e.target) && e.target !== accountButton) {
+    setAccountMenu(false);
+  }
+});
+
+// 6. Escape 키로 메뉴 닫기
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && utilMenu.classList.contains("is-open")) {
-    utilMenu.classList.remove("is-open");
-    accountButton.setAttribute("aria-expanded", "false");
-    accountButton.setAttribute("aria-label", "계정 메뉴 열기");
+    setAccountMenu(false);
     accountButton.focus();
   }
 });
 
-// 6. GNB 메뉴 포커스 제어
+// 7. GNB 메뉴 포커스 제어
 const gnbListItems = document.querySelectorAll(".gnb .list > li");
 
 gnbListItems.forEach((li) => {
-  // 하위 메뉴를 가진 li의 dep01에 포커스가 들어올 때
   li.addEventListener("focusin", () => {
     li.classList.add("is-focused");
   });
 
-  // 포커스가 li 영역을 완전히 벗어날 때
   li.addEventListener("focusout", (e) => {
-    // 포커스가 이동할 다음 요소가 현재 li 내부에 없다면 클래스 제거
     if (!li.contains(e.relatedTarget)) {
       li.classList.remove("is-focused");
     }
   });
 });
 
-// 7. 계정 메뉴 포커스 제어
-accountButton.addEventListener("focusin", () => {
-  if (!utilMenu.classList.contains("is-open")) {
-    utilMenu.classList.add("is-open");
-    accountButton.setAttribute("aria-expanded", "true");
-    accountButton.setAttribute("aria-label", "계정 메뉴 닫기");
-  }
-});
-
-utilMenu.addEventListener("focusout", (e) => {
-  // 포커스가 util-menu 영역을 완전히 벗어나면 닫기
-  if (!utilMenu.contains(e.relatedTarget)) {
-    utilMenu.classList.remove("is-open");
-    accountButton.setAttribute("aria-expanded", "false");
-    accountButton.setAttribute("aria-label", "계정 메뉴 열기");
-  }
-});
-
-// 8. 로그인/로그아웃 버튼 접근성 개선
+// 8. 로그인/로그아웃 버튼 접근성 개선 (수정됨)
 const loginButtons = document.querySelectorAll(".login-menu .sub99");
 
-loginButtons.forEach(button => {
-  // Enter/Space 키로 클릭 가능하게
+loginButtons.forEach((button) => {
+  // Enter/Space 키로 클릭 가능하게 (a 태그는 기본적으로 Enter가 동작하지만 안전을 위해 추가)
   button.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       button.click();
     }
   });
-  
+
   // 클릭 이벤트 리스너 추가
-  button.addEventListener("click", () => {
+  button.addEventListener("click", (e) => {
+    // [중요] 이벤트 버블링을 막아 5번의 전역 클릭 이벤트가 오작동하지 않도록 방지
+    e.stopPropagation();
+
     // 실제 로그인/로그아웃 로직 구현
     console.log("Login/Logout clicked");
   });
