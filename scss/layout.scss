@@ -16,15 +16,18 @@ body {
   margin: auto;
 }
 .btn {
-  padding: 20px;
+  padding: 11px;
   background-color: $green;
+  border-radius: 23%;
+  // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+   border: 2px solid #4c3323;
 }
 .header {
-  display: flex;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 99;
+  display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
@@ -65,12 +68,12 @@ body {
       align-items: center;
       height: 100px;
       padding: 0 30px;
-      color: $black;
       font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.08em;
-      transition: color $transition;
       text-decoration: none;
+      color: $black;
+      transition: color $transition;
 
       &:hover {
         color: $green;
@@ -79,30 +82,30 @@ body {
 
     // 2차 메뉴: 레이아웃 차지 없음, 배경은 ::before로 표시
     .sub {
-      visibility: hidden;
       position: absolute;
       left: 50%;
       z-index: 10;
+      visibility: hidden;
+      opacity: 0;
       width: 0;
       width: 230px;
       margin: 0;
       padding: 12px 0;
-      opacity: 0;
-      transform: translateX(-50%);
       transition: all 0.25s ease;
+      transform: translateX(-50%);
       background-color: #fff;
 
       li a {
         display: block;
         padding: 10px 24px;
-        color: #555;
         font-size: 13px;
         text-align: center;
+        text-decoration: none;
+        color: #555;
         transition:
           color $transition,
           background $transition;
         box-sizing: border-box;
-        text-decoration: none;
         white-space: nowrap;
 
         &:hover {
@@ -122,9 +125,9 @@ body {
 
   // 우측 유틸 메뉴
   .util-menu {
-    display: flex;
     position: absolute;
     right: 50px;
+    display: flex;
     align-items: center;
     cursor: pointer;
 
@@ -135,8 +138,8 @@ body {
       cursor: pointer;
 
       .material-symbols-outlined {
-        color: $black;
         font-size: 28px;
+        color: $black;
         &:hover,
         &:focus {
           color: $green;
@@ -147,28 +150,29 @@ body {
 
     // 기본 숨김
     .login-menu {
-      visibility: hidden;
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      flex-direction: column;
-      gap: 12px;
-      padding: 12px 16px;
-      background: $bg;
+      display: flex;
+      visibility: hidden;
       // 추가된 속성: 시각적 숨김 처리
       opacity: 0;
+      flex-direction: column;
+      padding: 12px 16px;
       box-shadow: $shadow;
+      background: $bg;
       transition:
         opacity 0.25s ease,
         visibility 0.25s ease;
+      gap: 12px;
       pointer-events: none; // 숨겨져 있을 때 클릭 방지
 
       a.material-symbols-outlined {
         display: block;
-        color: $black;
         font-size: 26px;
-        cursor: pointer;
         text-decoration: none;
+        color: $black;
+        cursor: pointer;
 
         &:hover,
         &:focus {
@@ -203,19 +207,19 @@ body {
       z-index: 27;
       transform: translateX(-50%);
       .swiper-pagination-bullet {
+        opacity: 0.7; // 비활성 상태 투명도
         width: 48px; // 가로 크기
         height: 8px; // 세로 크기
         margin: 0 5px; // 버튼 사이 간격
         border-radius: 0; // 모서리 둥글기 제거
         background: #fff; // 기본 색상
-        opacity: 0.7; // 비활성 상태 투명도
         transition: 0.3s;
       }
       .swiper-pagination-bullet-active {
-        width: 60px; // 활성화된 버튼만 넓게
-        background: #fff; // 활성화된 버튼 색상
         opacity: 1;
+        width: 60px; // 활성화된 버튼만 넓게
         box-shadow: 0 0 12px rgba(0, 22, 2, 0.9);
+        background: #fff; // 활성화된 버튼 색상
       }
     }
     .swiper-slide {
@@ -224,8 +228,8 @@ body {
         bottom: 10%;
         left: 4%;
         z-index: 2; // 이미지/영상보다 위에 오도록 설정
-        color: white;
         text-align: left;
+        color: white;
         // -webkit-text-stroke: 1px #000;
         text-shadow: 2px 2px 2px rgba(0, 31, 0, 0.9);
 
@@ -238,9 +242,9 @@ body {
       }
       > img,
       > video {
-        display: block;
         position: relative; /* 기준점 설정 */
         z-index: 1; /* .slide-text보다 아래에 오도록 설정 */
+        display: block;
         width: 100%;
         height: 91vh;
         object-fit: cover;
@@ -251,15 +255,15 @@ body {
 }
 .sales-cate {
   display: grid;
-  gap: 32px; // 항목 간 간격
   max-width: 1700px;
   margin: 0 auto;
   padding: 40px 0;
+  gap: 32px; // 항목 간 간격
   grid-template-columns: repeat(3, 1fr); // 3열 그리드
 
   .cate-box {
-    overflow: hidden;
     position: relative;
+    overflow: hidden;
     border-radius: 4px;
     transition: transform 0.3s ease;
 
@@ -268,8 +272,8 @@ body {
     }
 
     .cate-img {
-      overflow: hidden;
       position: relative;
+      overflow: hidden;
       width: 75%;
       padding-top: 100%; // 4:3 비율 유지
 
@@ -282,27 +286,26 @@ body {
         object-fit: cover;
       }
 
-      .cate-hover {
-        display: flex;
+      .cate-hover {  // 뷰모어 버튼속성 조정 클래스
         position: absolute;
         top: 0;
         left: 0;
+        display: flex;
+        opacity: 0;
         justify-content: center; // 가로 중앙
         align-items: flex-end; // 아래쪽 배치
         width: 100%;
         height: 100%;
-        opacity: 0;
+        padding-bottom: 15%; // 하단에서 20% 위
         transition: opacity 0.3s ease;
-        padding-bottom: 20%; // 하단에서 20% 위
         box-sizing: border-box;
         background-color: rgba(0, 0, 0, 0.2);
 
         h3 {
           margin: 0;
+          font-size: 16px;
           color: white;
-          font-size: 18px;
           background-color: $green;
-          // position, left, bottom, transform 모두 제거
         }
       }
 
@@ -317,10 +320,10 @@ body {
     }
 
     p {
-      color: #333;
+      margin-top: 15px;
       font-size: 16px;
       text-align: center;
-      margin-top: 15px;
+      color: #333;
     }
   }
 }
