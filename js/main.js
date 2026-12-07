@@ -89,8 +89,48 @@ loginButtons.forEach((button) => {
 
 // 11. 스와이퍼 코드
 const swiper = new Swiper(".swiper", {
-  // 옵션 설정
+  loop: true, // 슬라이드 무한 반복
+  effect: "fade", // 페이드 효과로 부드러운 전환 (기본값: "slide")
+  speed: 1000, // 전환 속도 1초 (단위: ms, 기본값은 300ms)
+  autoplay: {
+    delay: 6000, // 6초마다 슬라이드 전환 (단위: ms) 6000=6초
+    disableOnInteraction: false, // 사용자가 직접 제어해도 자동 재생 유지
+  },
   pagination: {
     el: ".swiper-pagination",
+    clickable: true, // (선택) 페이지네이션 클릭 시 해당 슬라이드로 이동
   },
+  fadeEffect: {
+    crossFade: true, // 페이드 전환 시 겹침 현상 방지 (effect: "fade" 사용 시 권장)
+  },
+});
+// 슬라이드 전환 시 비디오 재생/정지 제어
+swiper.on("slideChange", function () {
+  // 1. 모든 슬라이드의 비디오를 정지
+  const allVideos = document.querySelectorAll(".swiper-slide .film");
+  allVideos.forEach((video) => video.pause());
+
+  // 2. 현재 활성화된 슬라이드의 비디오를 이어서 재생
+  const activeSlide = swiper.slides[swiper.activeIndex];
+  const activeVideo = activeSlide.querySelector(".film");
+
+  if (activeVideo) {
+    activeVideo.play();
+  }
+});
+
+// 3. 초기 로드 시 첫 번째 슬라이드의 비디오 재생
+window.addEventListener("load", () => {
+  const firstVideo = document.querySelector(".swiper-slide-active .film");
+  if (firstVideo) {
+    firstVideo.play();
+  }
+});
+// 4. 영상 재생 완료 시 처음부터 다시 재생
+const allVideos = document.querySelectorAll(".swiper-slide .film");
+allVideos.forEach((video) => {
+  video.addEventListener("ended", () => {
+    video.currentTime = 0; // 영상 재생 시간을 0초(처음)로 초기화
+    video.play(); // 다시 재생
+  });
 });
