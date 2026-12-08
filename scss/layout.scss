@@ -16,9 +16,11 @@ body {
   margin: auto;
 }
 .btn {
-  padding: 20px;
+  padding: 11px;
+  border: 3px solid #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
   background-color: $green;
-  border-radius: 22px;
 }
 .header {
   display: flex;
@@ -102,8 +104,8 @@ body {
         transition:
           color $transition,
           background $transition;
-        box-sizing: border-box;
         text-decoration: none;
+        box-sizing: border-box;
         white-space: nowrap;
 
         &:hover {
@@ -148,6 +150,7 @@ body {
 
     // 기본 숨김
     .login-menu {
+      display: flex;
       visibility: hidden;
       position: absolute;
       top: calc(100% + 8px);
@@ -253,14 +256,17 @@ body {
 .sales-cate {
   display: grid;
   gap: 16px; // 항목 간 간격
+  gap: 32px; // 항목 간 간격
   max-width: 1700px;
   margin: 0 auto;
   padding: 40px 0;
   grid-template-columns: repeat(3, 1fr); // 3열 그리드
 
   .cate-box {
+    display: flex;
     overflow: hidden;
     position: relative;
+    flex-direction: column;
     border-radius: 4px;
     transition: transform 0.3s ease;
 
@@ -271,8 +277,8 @@ body {
     .cate-img {
       overflow: hidden;
       position: relative;
-      width: 75%;
-      padding-top: 100%; // 4:3 비율 유지
+      width: 100%;
+      padding-top: 133.3%; // 4:3 비율 효과
 
       img {
         position: absolute;
@@ -294,16 +300,15 @@ body {
         height: 100%;
         opacity: 0;
         transition: opacity 0.3s ease;
-        padding-bottom: 20%; // 하단에서 20% 위
+        padding-bottom: 14%; // 하단에서 N % 위
         box-sizing: border-box;
         background-color: rgba(0, 0, 0, 0.2);
 
         h3 {
           margin: 0;
           color: white;
-          font-size: 18px;
+          font-size: 16px;
           background-color: $green;
-          // position, left, bottom, transform 모두 제거
         }
       }
 
@@ -318,10 +323,9 @@ body {
     }
 
     p {
+      padding: 10px;
       color: #333;
-      font-size: 16px;
       text-align: center;
-      margin-top: 15px;
     }
   }
 }

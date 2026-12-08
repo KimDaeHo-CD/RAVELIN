@@ -134,3 +134,33 @@ allVideos.forEach((video) => {
     video.play(); // 다시 재생
   });
 });
+
+// 12. 마우스 호버 시 자동 재생 제어 -- 메인비쥬얼 스와이퍼 마우스 엔터시 슬라이드 멈춤기능 추가
+const swiperContainer = document.querySelector('.swiper');
+let isAutoplayRunning = true;
+
+// 마우스 호버 시 자동 재생 중지
+swiperContainer.addEventListener('mouseenter', () => {
+  if (isAutoplayRunning) {
+    swiper.autoplay.stop();
+    isAutoplayRunning = false;
+  }
+});
+
+// 마우스가 벗어나면 자동 재생 시작
+swiperContainer.addEventListener('mouseleave', () => {
+  if (!isAutoplayRunning) {
+    swiper.autoplay.start();
+    isAutoplayRunning = true;
+  }
+});
+
+// 터치 기기에서는 동작하지 않도록 처리
+if ('ontouchstart' in window) {
+  swiperContainer.removeEventListener('mouseenter', () => {
+    swiper.autoplay.stop();
+  });
+  swiperContainer.removeEventListener('mouseleave', () => {
+    swiper.autoplay.start();
+  });
+}

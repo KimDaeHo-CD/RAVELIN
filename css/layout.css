@@ -13,9 +13,11 @@ body {
 }
 
 .btn {
-  padding: 20px;
+  padding: 11px;
+  border: 3px solid #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
   background-color: #204b14;
-  border-radius: 22px;
 }
 
 .header {
@@ -90,8 +92,8 @@ body {
   font-size: 13px;
   text-align: center;
   transition: color 0.25s ease, background 0.25s ease;
-  box-sizing: border-box;
   text-decoration: none;
+  box-sizing: border-box;
   white-space: nowrap;
 }
 .header .gnb .sub li a:hover {
@@ -126,6 +128,7 @@ body {
   text-shadow: 2px 3px 2px rgba(163, 223, 0, 0.4);
 }
 .header .util-menu .login-menu {
+  display: flex;
   visibility: hidden;
   position: absolute;
   top: calc(100% + 8px);
@@ -219,14 +222,17 @@ body {
 .sales-cate {
   display: grid;
   gap: 16px;
+  gap: 32px;
   max-width: 1700px;
   margin: 0 auto;
   padding: 40px 0;
   grid-template-columns: repeat(3, 1fr);
 }
 .sales-cate .cate-box {
+  display: flex;
   overflow: hidden;
   position: relative;
+  flex-direction: column;
   border-radius: 4px;
   transition: transform 0.3s ease;
 }
@@ -236,8 +242,8 @@ body {
 .sales-cate .cate-box .cate-img {
   overflow: hidden;
   position: relative;
-  width: 75%;
-  padding-top: 100%;
+  width: 100%;
+  padding-top: 133.3%;
 }
 .sales-cate .cate-box .cate-img img {
   position: absolute;
@@ -259,14 +265,14 @@ body {
   height: 100%;
   opacity: 0;
   transition: opacity 0.3s ease;
-  padding-bottom: 20%;
+  padding-bottom: 14%;
   box-sizing: border-box;
   background-color: rgba(0, 0, 0, 0.2);
 }
 .sales-cate .cate-box .cate-img .cate-hover h3 {
   margin: 0;
   color: white;
-  font-size: 18px;
+  font-size: 16px;
   background-color: #204b14;
 }
 .sales-cate .cate-box .cate-img:hover .cate-hover {
@@ -277,8 +283,7 @@ body {
   transform: translateY(0);
 }
 .sales-cate .cate-box p {
+  padding: 10px;
   color: #333;
-  font-size: 16px;
   text-align: center;
-  margin-top: 15px;
 }
