@@ -18,6 +18,7 @@ body {
 .btn {
   padding: 20px;
   background-color: $green;
+  border-radius: 22px;
 }
 .header {
   display: flex;
@@ -251,7 +252,7 @@ body {
 }
 .sales-cate {
   display: grid;
-  gap: 32px; // 항목 간 간격
+  gap: 16px; // 항목 간 간격
   max-width: 1700px;
   margin: 0 auto;
   padding: 40px 0;
@@ -270,7 +271,7 @@ body {
     .cate-img {
       overflow: hidden;
       position: relative;
-      width: 75%%;
+      width: 75%;
       padding-top: 100%; // 4:3 비율 유지
 
       img {

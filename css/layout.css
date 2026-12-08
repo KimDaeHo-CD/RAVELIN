@@ -15,6 +15,7 @@ body {
 .btn {
   padding: 20px;
   background-color: #204b14;
+  border-radius: 22px;
 }
 
 .header {
@@ -217,7 +218,7 @@ body {
 
 .sales-cate {
   display: grid;
-  gap: 32px;
+  gap: 16px;
   max-width: 1700px;
   margin: 0 auto;
   padding: 40px 0;
@@ -235,7 +236,7 @@ body {
 .sales-cate .cate-box .cate-img {
   overflow: hidden;
   position: relative;
-  width: 75% %;
+  width: 75%;
   padding-top: 100%;
 }
 .sales-cate .cate-box .cate-img img {
