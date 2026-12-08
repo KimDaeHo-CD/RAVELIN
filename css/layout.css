@@ -297,3 +297,102 @@ body {
   text-align: center;
   text-shadow: 2px 2px 2px rgba(11, 15, 0, 0.2);
 }
+
+.december-sale {
+  position: relative;
+  padding: 100px 0;
+  background: #f0f0ee;
+  overflow: hidden;
+}
+.december-sale .container {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  height: 565px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.december-sale .slider {
+  position: absolute;
+  inset: 0;
+}
+.december-sale .slider .swiper-wrapper,
+.december-sale .slider .swiper-slide {
+  height: 100%;
+}
+.december-sale .slider .swiper-slide {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.december-sale .slider .visual21 {
+  background-image: url("../images/visual21.jpg");
+}
+.december-sale .slider .visual22 {
+  background-image: url("../images/visual22.jpg");
+}
+.december-sale .info-box {
+  position: absolute;
+  top: 50%;
+  right: 115px;
+  z-index: 3;
+  width: 485px;
+  height: 309px;
+  transform: translateY(-50%);
+  padding: 32px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+}
+.december-sale .txt-box {
+  position: relative;
+  height: 100%;
+}
+.december-sale .txt-slider {
+  height: 100%;
+}
+.december-sale .txt-slider .swiper-wrapper,
+.december-sale .txt-slider .swiper-slide {
+  height: 100%;
+}
+.december-sale .txt-slider .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.december-sale .txt-slider .btn-more {
+  margin-top: auto;
+}
+.december-sale .navigation {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+}
+.december-sale .rolling-txt {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 0;
+  display: flex;
+  width: -moz-max-content;
+  width: max-content;
+  pointer-events: none;
+  animation: rolling 60s linear infinite;
+}
+.december-sale .rolling-txt > div {
+  flex-shrink: 0;
+  padding-right: 80px;
+  font-size: 160px;
+  line-height: 1;
+  white-space: nowrap;
+  color: #bbb;
+}
+
+@keyframes rolling {
+  to {
+    transform: translateX(-50%);
+  }
+}

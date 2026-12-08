@@ -253,6 +253,7 @@ body {
     }
   }
 }
+// 세일즈 카태
 .sales-cate {
   display: grid;
   gap: 16px; // 항목 간 간격
@@ -337,5 +338,123 @@ body {
       text-align: center;
       text-shadow: 2px 2px 2px rgba(11, 15, 0, 0.2);
     }
+  }
+}
+// 12월 세일 색션
+.december-sale {
+  position: relative;
+  padding: 100px 0;
+  background: #f0f0ee;
+  overflow: hidden;
+
+  // 전역 .container(max-width: 1700px; margin: auto)를 카드 폭으로 덮어쓰기
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1440px;
+    height: 565px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  // 배경 이미지 슬라이더
+  .slider {
+    position: absolute;
+    inset: 0;
+
+    .swiper-wrapper,
+    .swiper-slide {
+      height: 100%;
+    }
+
+    .swiper-slide {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .visual21 {
+      background-image: url("../images/visual21.jpg");
+    }
+    .visual22 {
+      background-image: url("../images/visual22.jpg");
+    }
+  }
+
+  // 우측 정보 박스 (485 x 309, 세로 중앙)
+  .info-box {
+    position: absolute;
+    top: 50%;
+    right: 115px;
+    z-index: 3;
+    width: 485px;
+    height: 309px;
+    transform: translateY(-50%);
+    padding: 32px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+  }
+
+  .txt-box {
+    position: relative;
+    height: 100%;
+  }
+
+  .txt-slider {
+    height: 100%;
+
+    .swiper-wrapper,
+    .swiper-slide {
+      height: 100%;
+    }
+
+    // 버튼을 하단 좌측으로 밀기
+    .swiper-slide {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .btn-more {
+      margin-top: auto;
+    }
+  }
+
+  // 이전/다음 버튼 (하단 우측)
+  .navigation {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    gap: 12px;
+  }
+
+  // 롤링 텍스트 (배경)
+  .rolling-txt {
+    position: absolute;
+    left: 0;
+    bottom: 0; // 카드와 겹치는 위치는 시안에 맞게 조절
+    z-index: 0;
+    display: flex;
+    width: max-content;
+    pointer-events: none;
+    animation: rolling 60s linear infinite;
+
+    > div {
+      flex-shrink: 0;
+      padding-right: 80px;
+      font-size: 160px;
+      line-height: 1;
+      white-space: nowrap;
+      color: #bbb;
+    }
+  }
+}
+
+@keyframes rolling {
+  to {
+    transform: translateX(-50%);
   }
 }
