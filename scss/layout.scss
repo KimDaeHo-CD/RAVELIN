@@ -261,6 +261,14 @@ body {
   margin: 0 auto;
   padding: 40px 0;
   grid-template-columns: repeat(3, 1fr); // 3열 그리드
+  .sales-title {
+    width: 100%; /* 너비를 전체 영역으로 설정하여 중앙 정렬이 가능하게 함 */
+    font-size: 64px; /* 원하는 폰트 크기로 조절 (scss 변수 사용 가능) */
+    font-weight: 700; /* 폰트 굵기 */
+    text-align: center; /* 텍스트 중앙 정렬 */
+    grid-column: 1 / -1; /* 추가된 코드: 첫 번째 열부터 마지막 열까지 전체 너비 차지 */
+    margin-bottom: 84px; /* 콘텐츠(이미지 박스)와의 간격 조절 */
+  }
 
   .cate-box {
     display: flex;
@@ -325,7 +333,9 @@ body {
     p {
       padding: 10px;
       color: #333;
+      font-size: 20px;
       text-align: center;
+      text-shadow: 2px 2px 2px rgba(11, 15, 0, 0.2);
     }
   }
 }
