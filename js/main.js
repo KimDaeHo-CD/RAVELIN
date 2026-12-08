@@ -164,3 +164,29 @@ if ("ontouchstart" in window) {
     swiper.autoplay.start();
   });
 }
+
+// 12월 세일 스와이퍼 코드
+// 텍스트 슬라이더 (먼저 생성)
+const txtSwiper = new Swiper(".december-sale .txt-slider", {
+  effect: "fade",
+  fadeEffect: { crossFade: true },
+  speed: 600,
+  allowTouchMove: false,
+});
+
+// 이미지 슬라이더 (버튼은 여기에 연결)
+const visualSwiper = new Swiper(".december-sale .slider", {
+  rewind: true,
+  effect: "fade",
+  speed: 600,
+  navigation: {
+    prevEl: ".december-sale .btn-prev",
+    nextEl: ".december-sale .btn-next",
+  },
+  on: {
+    // realIndex: loop 복제본을 제외한 실제 슬라이드 번호
+    slideChange(swiper) {
+      txtSwiper.slideTo(swiper.realIndex);
+    },
+  },
+});

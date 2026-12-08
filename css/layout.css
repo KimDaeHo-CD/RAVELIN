@@ -4,11 +4,12 @@
 }
 
 body {
-  min-height: 3000px;
+  min-height: 4000px;
+  font-family: "Cabin", "Asta-Sans", sans-serif;
 }
 
 .container {
-  max-width: 1700px;
+  max-width: 1500px;
   margin: auto;
 }
 
@@ -223,7 +224,7 @@ body {
   display: grid;
   gap: 16px;
   gap: 32px;
-  max-width: 1700px;
+  max-width: 1500px;
   margin: 0 auto;
   padding: 40px 0;
   grid-template-columns: repeat(3, 1fr);
@@ -301,14 +302,14 @@ body {
 .december-sale {
   position: relative;
   padding: 100px 0;
-  background: #f0f0ee;
+  background: #dfdfd5;
   overflow: hidden;
 }
 .december-sale .container {
   position: relative;
   z-index: 1;
-  max-width: 1440px;
-  height: 565px;
+  max-width: 1500px;
+  height: 720px;
   border-radius: 16px;
   overflow: hidden;
 }
@@ -326,18 +327,18 @@ body {
   background-repeat: no-repeat;
 }
 .december-sale .slider .visual21 {
-  background-image: url("../images/visual21.jpg");
+  background-image: url("../images/main/cate01.png");
 }
 .december-sale .slider .visual22 {
-  background-image: url("../images/visual22.jpg");
+  background-image: url("../images/main/cate02.jpg");
 }
 .december-sale .info-box {
   position: absolute;
   top: 50%;
   right: 115px;
   z-index: 3;
-  width: 485px;
-  height: 309px;
+  width: 484px;
+  height: 312px;
   transform: translateY(-50%);
   padding: 32px;
   border-radius: 16px;
@@ -350,6 +351,7 @@ body {
 }
 .december-sale .txt-slider {
   height: 100%;
+  overflow: hidden;
 }
 .december-sale .txt-slider .swiper-wrapper,
 .december-sale .txt-slider .swiper-slide {
@@ -360,8 +362,16 @@ body {
   flex-direction: column;
   align-items: flex-start;
 }
+.december-sale .txt-slider .swiper-slide h3 {
+  font-size: 32px;
+  font-weight: 600;
+}
 .december-sale .txt-slider .btn-more {
   margin-top: auto;
+  border: none;
+  background-color: #5a381f;
+  color: #fff;
+  box-shadow: none;
 }
 .december-sale .navigation {
   position: absolute;
