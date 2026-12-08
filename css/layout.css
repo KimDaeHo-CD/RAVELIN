@@ -4,7 +4,7 @@
 }
 
 body {
-  min-height: 4000px;
+  min-height: 3333px;
   font-family: "Cabin", "Asta-Sans", sans-serif;
 }
 
@@ -14,11 +14,12 @@ body {
 }
 
 .btn {
-  padding: 11px;
-  border: 3px solid #fff;
+  padding: 10px 16px;
+  border: 2px solid #fff;
   border-radius: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  background-color: #204b14;
+  font-size: 10px;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3);
+  background-color: #422613;
 }
 
 .header {
@@ -281,8 +282,8 @@ body {
 .sales-cate .cate-box .cate-img .cate-hover h3 {
   margin: 0;
   color: white;
-  font-size: 16px;
-  background-color: #204b14;
+  font-size: 10px;
+  background-color: #422613;
 }
 .sales-cate .cate-box .cate-img:hover .cate-hover {
   opacity: 1;
@@ -300,21 +301,22 @@ body {
 }
 
 .december-sale {
-  position: relative;
-  padding: 100px 0;
-  background: #dfdfd5;
   overflow: hidden;
+  position: relative;
+  z-index: 1;
+  padding: 100px 0;
+  background: #fff;
 }
 .december-sale .container {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 1500px;
   height: 720px;
   border-radius: 16px;
-  overflow: hidden;
 }
 .december-sale .slider {
   position: absolute;
+  z-index: 1;
   inset: 0;
 }
 .december-sale .slider .swiper-wrapper,
@@ -327,10 +329,10 @@ body {
   background-repeat: no-repeat;
 }
 .december-sale .slider .visual21 {
-  background-image: url("../images/main/cate01.png");
+  background-image: url("../images/main/visual21.jpg");
 }
 .december-sale .slider .visual22 {
-  background-image: url("../images/main/cate02.jpg");
+  background-image: url("../images/main/visual22.png");
 }
 .december-sale .info-box {
   position: absolute;
@@ -339,10 +341,10 @@ body {
   z-index: 3;
   width: 484px;
   height: 312px;
-  transform: translateY(-50%);
   padding: 32px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-50%);
   backdrop-filter: blur(20px);
 }
 .december-sale .txt-box {
@@ -350,8 +352,8 @@ body {
   height: 100%;
 }
 .december-sale .txt-slider {
-  height: 100%;
   overflow: hidden;
+  height: 100%;
 }
 .december-sale .txt-slider .swiper-wrapper,
 .december-sale .txt-slider .swiper-slide {
@@ -367,38 +369,95 @@ body {
   font-weight: 600;
 }
 .december-sale .txt-slider .btn-more {
-  margin-top: auto;
   border: none;
-  background-color: #5a381f;
   color: #fff;
-  box-shadow: none;
+  margin-top: auto;
+  background-color: #422613;
 }
 .december-sale .navigation {
+  display: flex;
   position: absolute;
   right: 0;
   bottom: 0;
   z-index: 1;
-  display: flex;
   gap: 12px;
 }
 .december-sale .rolling-txt {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  z-index: 0;
   display: flex;
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  z-index: 1;
+  flex-direction: column;
   width: -moz-max-content;
   width: max-content;
-  pointer-events: none;
   animation: rolling 60s linear infinite;
+  pointer-events: none;
 }
 .december-sale .rolling-txt > div {
-  flex-shrink: 0;
-  padding-right: 80px;
+  color: rgba(0, 19, 2, 0.4); /* 배경으로 쓰일 경우 투명도 조절 */
   font-size: 160px;
   line-height: 1;
+  flex-shrink: 0;
+  padding-right: 80px;
   white-space: nowrap;
-  color: #bbb;
+}
+
+.footer {
+  max-width: 100%;
+  margin: auto;
+  margin-top: 200px;
+  background-color: #3b4439;
+}
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #3b4439;
+}
+.footer .container .logo img {
+  max-width: 164px;
+  height: auto;
+  margin: 48px;
+}
+.footer .container .company-info {
+  padding: 48px;
+  color: #babebb;
+}
+.footer .container .company-info span.company-name {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.footer .container .company-info h4 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.footer .container .company-info h4 .divider {
+  margin: 0 0.5rem;
+}
+.footer .container .company-info h4 p {
+  margin: 0;
+}
+.footer .copyright {
+  color: #babebb;
+  text-align: center;
+  margin-top: 2rem;
+}
+.footer .copyright p {
+  margin: 0;
+}
+.footer .sns-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.footer .sns-links .sns-link .material-symbols-outlined {
+  color: #babebb;
+  font-size: 1.5rem;
 }
 
 @keyframes rolling {
