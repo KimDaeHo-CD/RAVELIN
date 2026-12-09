@@ -136,33 +136,33 @@ allVideos.forEach((video) => {
 });
 
 // 12. 마우스 호버 시 자동 재생 제어 -- 메인비쥬얼 스와이퍼 마우스 엔터시 슬라이드 멈춤기능 추가
-const swiperContainer = document.querySelector(".swiper");
-let isAutoplayRunning = true;
+// 12. 마우스 호버 시 자동 재생 제어
+const swiperContainer = swiper.el;
 
-// 마우스 호버 시 자동 재생 중지
-swiperContainer.addEventListener("mouseenter", () => {
-  if (isAutoplayRunning) {
+// 마우스 호버를 지원하는 입력 장치가 있을 때만 호버 리스너 등록
+const canHover = window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
+
+let pausedByHover = false;
+
+const handleSwiperMouseEnter = () => {
+  // 호버 전에 자동 재생 중이었던 경우에만 멈춤
+  if (swiper.autoplay.running) {
     swiper.autoplay.stop();
-    isAutoplayRunning = false;
+    pausedByHover = true;
   }
-});
+};
 
-// 마우스가 벗어나면 자동 재생 시작
-swiperContainer.addEventListener("mouseleave", () => {
-  if (!isAutoplayRunning) {
+const handleSwiperMouseLeave = () => {
+  // 호버 때문에 멈춘 경우에만 다시 시작
+  if (pausedByHover) {
     swiper.autoplay.start();
-    isAutoplayRunning = true;
+    pausedByHover = false;
   }
-});
+};
 
-// 터치 기기에서는 동작하지 않도록 처리
-if ("ontouchstart" in window) {
-  swiperContainer.removeEventListener("mouseenter", () => {
-    swiper.autoplay.stop();
-  });
-  swiperContainer.removeEventListener("mouseleave", () => {
-    swiper.autoplay.start();
-  });
+if (canHover) {
+  swiperContainer.addEventListener("mouseenter", handleSwiperMouseEnter);
+  swiperContainer.addEventListener("mouseleave", handleSwiperMouseLeave);
 }
 
 // 12월 세일 스와이퍼 코드
